@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Medical Symptom Checker - AI Chatbot</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h1>🏥 HealthBot</h1>
+        <p>AI Symptom Checker</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-btn active" data-section="chatbot">
+          💬 Chatbot
+        </button>
+        <button class="nav-btn" data-section="diseases">📋 Diseases</button>
+        <button class="nav-btn" data-section="tips">💡 Health Tips</button>
+        <button class="nav-btn emergency-btn" data-section="emergency">
+          🚨 Emergency
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p class="disclaimer">
+          ⚠️ <strong>Disclaimer:</strong> This system provides possible
+          conditions only and is <strong>NOT</strong> a replacement for
+          professional medical advice.
+        </p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+      <!-- CHATBOT SECTION -->
+      <section id="chatbot-section" class="content-section active">
+        <div class="chatbot-container">
+          <div class="chat-header">
+            <h2>Symptom Checker</h2>
+            <p>Powered by Beam Search AI Algorithm</p>
+            <button
+              id="clear-chat-btn"
+              class="clear-btn"
+              title="Clear chat history"
+            >
+              🗑️ Clear Chat
+            </button>
+          </div>
+
+          <div class="chat-messages" id="chat-messages">
+            <div class="message bot-message">
+              <div class="message-content">
+                <p>
+                  <strong>HealthBot:</strong> Hello! 👋 I'm your AI health
+                  assistant.
+                </p>
+                <p>
+                  Please describe your symptoms in simple words, for example:
+                  "fever, cough, headache".
+                </p>
+                <p>
+                  Based on your symptoms, I will use Beam Search to predict
+                  possible conditions.
+                </p>
+              </div>
+              <span class="message-time">Just now</span>
+            </div>
+          </div>
+
+          <div class="chat-input-container">
+            <form id="chat-form">
+              <input
+                type="text"
+                id="symptom-input"
+                placeholder="Enter your symptoms here... (e.g., fever, cough, body ache)"
+                autocomplete="off"
+              />
+              <button type="submit" class="send-btn" title="Send message">
+                ➤
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- DISEASES SECTION -->
+      <section id="diseases-section" class="content-section">
+        <div class="diseases-container">
+          <h2>Disease Database</h2>
+          <p class="subtitle">Learn about diseases and their symptoms</p>
+          <div id="diseases-list" class="diseases-grid">
+            <!-- Diseases will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- HEALTH TIPS SECTION -->
+      <section id="tips-section" class="content-section">
+        <div class="tips-container">
+          <h2>Health Tips & Prevention</h2>
+          <p class="subtitle">Maintain good health with these tips</p>
+          <div id="tips-list" class="tips-grid">
+            <!-- Tips will be loaded here -->
+          </div>
+        </div>
+      </section>
+
+      <!-- EMERGENCY SECTION -->
+      <section id="emergency-section" class="content-section">
+        <div class="emergency-container">
+          <div class="emergency-alert">
+            <h2>🚨 Emergency Contacts in Pakistan</h2>
+            <p class="subtitle">
+              If you are in Pakistan and experiencing a medical emergency, call
+              immediately:
+            </p>
+          </div>
+
+          <div id="emergency-contacts" class="emergency-contacts">
+            <div class="contact-card">
+              <h3>🚑 Rescue 1122</h3>
+              <p>Ambulance, rescue, fire, road accidents, and medical emergencies.</p>
+              <a href="tel:1122" class="call-btn">Call 1122</a>
+            </div>
+
+            <div class="contact-card">
+              <h3>🏥 Edhi Ambulance</h3>
+              <p>Nationwide emergency ambulance service in Pakistan.</p>
+              <a href="tel:115" class="call-btn">Call 115</a>
+            </div>
+
+            <div class="contact-card">
+              <h3>🚑 Chhipa Ambulance</h3>
+              <p>Emergency ambulance service, especially active in major cities.</p>
+              <a href="tel:1020" class="call-btn">Call 1020</a>
+            </div>
+
+            <div class="contact-card">
+              <h3>🚓 Police Emergency</h3>
+              <p>For crime, safety, security, and urgent police help.</p>
+              <a href="tel:15" class="call-btn">Call 15</a>
+            </div>
+
+            <div class="contact-card">
+              <h3>🚒 Fire Brigade</h3>
+              <p>For fire accidents and fire rescue emergencies.</p>
+              <a href="tel:16" class="call-btn">Call 16</a>
+            </div>
+
+            <div class="contact-card">
+              <h3>🩺 Sehat Tahaffuz Helpline</h3>
+              <p>Health guidance and public health-related support.</p>
+              <a href="tel:1166" class="call-btn">Call 1166</a>
+            </div>
+          </div>
+
+          <div class="emergency-warning">
+            <h3>⚠️ When to Seek Emergency Care:</h3>
+            <ul>
+              <li>Severe difficulty breathing or chest pain</li>
+              <li>Loss of consciousness or severe confusion</li>
+              <li>Severe allergic reactions, swelling, or difficulty breathing</li>
+              <li>Uncontrolled bleeding</li>
+              <li>Severe injuries, burns, road accidents, or trauma</li>
+              <li>
+                Signs of stroke such as facial drooping, arm weakness, or speech
+                difficulty
+              </li>
+              <li>Severe abdominal pain or vomiting blood</li>
+              <li>Very high fever, repeated vomiting, or severe dehydration</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner hidden">
+      <div class="spinner"></div>
+      <p>Analyzing symptoms...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
