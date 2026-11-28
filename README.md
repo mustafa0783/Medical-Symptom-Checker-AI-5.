@@ -19,16 +19,20 @@ The application includes an interactive dashboard that provides users with an ea
 
 ### Dashboard
 
-💬 Chatbot
+### Chatbot
+
 <img width="1366" height="644" alt="1" src="https://github.com/user-attachments/assets/c0e80bb2-b7d5-4bb9-8045-a4b5c42c9698" />
 
-Disease Database📋
+### Disease Database
+
 <img width="1366" height="644" alt="2" src="https://github.com/user-attachments/assets/7f4f8fac-7656-4a52-9664-80f48ae730de" />
 
-💡 Health Tips
+### Health Tips
+
 <img width="1366" height="642" alt="3" src="https://github.com/user-attachments/assets/7df70b58-f934-4cef-9dea-01bd4d75c835" />
 
-🚨 Emergency
+### Emergency
+
 <img width="1366" height="642" alt="4" src="https://github.com/user-attachments/assets/6326c0f3-ff69-4c2e-b518-41e85664a828" />
 
 
